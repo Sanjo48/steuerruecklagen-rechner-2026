@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Steuerrücklagen-Rechner 2026</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="calculator.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <p class="eyebrow">DEUTSCHLAND · VERANLAGUNGSJAHR 2026</p>
+  <h1>Steuerrücklagen-Rechner</h1>
+  <p>Schätze deine jährliche Einkommensteuer und plane, wie viel du pro Monat zurücklegen kannst. Deine Eingaben bleiben beim Rechnen in diesem Browserfenster.</p>
+</header>
+<div class="layout">
+<section aria-labelledby="plan-title" class="card print-hide">
+  <h2 id="plan-title">Deine Angaben</h2>
+  <p class="muted" id="amount-hint">Beträge in ganzen Euro, ohne Trennzeichen. Beispiel: 42000.</p>
+  <form id="form" autocomplete="off" novalidate>
+    <label for="mode">Berechnungsgrundlage</label>
+    <select id="mode"><option value="direct">Zu versteuerndes Einkommen</option><option value="estimate">Gewinn schätzen</option></select>
+    <div id="direct">
+      <label for="zve">Zu versteuerndes Einkommen im Jahr</label>
+      <div class="unit"><input id="zve" inputmode="numeric" aria-describedby="amount-hint err-zve"><span>€</span></div>
+      <p id="err-zve" class="error" hidden></p>
+      <label for="split">Veranlagung</label>
+      <select id="split"><option value="single">Einzelveranlagung</option><option value="joint">Zusammenveranlagung</option></select>
+      <p id="joint-hint" class="muted" hidden>Gib bei Zusammenveranlagung das gemeinsame zu versteuernde Einkommen ein.</p>
+    </div>
+    <div id="estimate" hidden>
+      <label for="income">Einnahmen im Jahr ohne Umsatzsteuer</label>
+      <div class="unit"><input id="income" inputmode="numeric" aria-describedby="amount-hint err-income"><span>€</span></div>
+      <p id="err-income" class="error" hidden></p>
+      <label for="costs">Betriebsausgaben im Jahr</label>
+      <div class="unit"><input id="costs" inputmode="numeric" aria-describedby="amount-hint err-costs"><span>€</span></div>
+      <p id="err-costs" class="error" hidden></p>
+      <p class="muted">Gewinn ist nicht automatisch das zu versteuernde Einkommen. Dieser Modus schätzt die Steuer für eine Einzelperson.</p>
+    </div>
+    <label for="church">Kirchensteuer schätzen</label>
+    <select id="church"><option value="0">Nicht einrechnen</option><option value="8">8 % der Einkommensteuer</option><option value="9">9 % der Einkommensteuer</option></select>
+    <div class="two">
+      <div><label for="saved">Schon gezahlt oder zurückgelegt</label><div class="unit"><input id="saved" inputmode="numeric" aria-describedby="amount-hint err-saved"><span>€</span></div><p id="err-saved" class="error" hidden></p></div>
+      <div><label for="months">Monate zum Ansparen</label><select id="months"></select></div>
+    </div>
+    <label for="buffer">Sicherheitspuffer <output id="buffer-out" for="buffer">5 %</output></label>
+    <input id="buffer" type="range" min="0" max="50" value="5">
+    <label for="swing">Schwankung fürs Szenario <output id="swing-out" for="swing">± 30 %</output></label>
+    <input id="swing" type="range" min="5" max="35" value="30">
+    <div class="actions"><button type="submit">Rücklage berechnen</button><button class="quiet" type="reset">Eingaben leeren</button></div>
+    <p id="notice" class="muted" role="status"></p>
+  </form>
+</section>
+<section aria-labelledby="result-title" class="card result">
+  <h2 id="result-title" tabindex="-1">Deine Rücklage</h2>
+  <p id="placeholder" class="muted">Nach der Berechnung siehst du hier die Steuer und deine monatliche Rücklage.</p>
+  <div id="result" hidden>
+    <p id="basis" class="muted"></p>
+    <div class="total"><span>Pro Monat noch zurücklegen</span><strong id="monthly"></strong><span id="duration"></span></div>
+    <dl id="breakdown"></dl>
+    <h3>Wenn das Einkommen schwankt</h3>
+    <p class="muted">Jährliche geschätzte Steuer, ohne Puffer und Vorauszahlungen.</p>
+    <dl id="scenarios"></dl>
+    <div class="actions print-hide"><button type="button" class="quiet" id="print">Ergebnis drucken / PDF</button></div>
+    <p class="muted print-hide">Beim Drucken oder Speichern enthält das Dokument deine angezeigten Finanzwerte.</p>
+  </div>
+</section>
+</div>
+<footer>
+  <h2>Was die Schätzung abdeckt</h2>
+  <p>Tarifliche Einkommensteuer und vereinfachte Schätzung des Solidaritätszuschlags. Kirchensteuer wird nur auf Wunsch als fester Prozentsatz geschätzt. Kinderfreibeträge, Sonderfälle, Umsatz- und Gewerbesteuer sind nicht berücksichtigt. Keine Steuerberatung und kein Steuerbescheid.</p>
+  <p class="print-hide">Amtliche Grundlagen: <a href="https://esth.bundesfinanzministerium.de/lsth/2026/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-32a/paragraf-32a.html" target="_blank" rel="noopener noreferrer">§ 32a EStG</a> · <a href="https://www.gesetze-im-internet.de/solzg_1995/BJNR097500993.html" target="_blank" rel="noopener noreferrer">§§ 3 und 4 SolzG</a>.</p>
+</footer>
+<noscript>Aktiviere JavaScript, um lokal zu rechnen.</noscript>
+</main>
+</body>
+</html>
